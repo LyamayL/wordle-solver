@@ -26,16 +26,16 @@ Le fichier initial récupéré est un ```tsv``` présent dans le dossier ```data
 ### Matching, théorie de l'information & entropie de Shannon
 Les mathématiques m'ont été d'une grande aide, plus particulièrement la théorie de l'information et l'entropie de Shannon. Ce dernier élément nous permet de calculer la quantité moyenne d'informations qu'un mot nous apporte. Voilà les étapes de l'algorithme :
 
-##### Étape 1 - Premier mot
+#### Étape 1 - Premier mot
 D'abord le joueur entre son premier mot 
 
-##### Étape 2 - Feedback
+#### Étape 2 - Feedback
 Le joueur entre le feedback associé (2 pour vert, 1 pour orange et 0 pour gris). Attention, aucune gestion d'erreur n'est faite
 
-##### Étape 3 - Filtrage
+#### Étape 3 - Filtrage
 On compare tous les mots restants dans notre liste de candidats. Si le mot tenté produit un feedback $F$, on simule ce même feedback en considérant successivement chaque candidat comme étant le mot recherché. On conserve alors uniquement les mots qui produisent exactement le même feedback $F$. 
 
-##### Étape 4 - Sélection
+#### Étape 4 - Sélection
 On passe ensuite à l'étape la plus dure : la sélection.
 
 Pour chaque mot candidat $M$, on simule son utilisation comme proposition face à l'ensemble des réponses encore possibles. On regroupe ensuite les réponses selon le feedback qu'elles produiraient.
@@ -44,17 +44,27 @@ On regroupe les mêmes feedbacks par ensembles. On appelle $E_{k}$ l'ensemble de
 
 On appelle $\omega_{k}$ le nombre d'éléments de $E_{k}$. 
 On appelle $\Omega$ le nombre :
+
 $$
-\Omega = \sum_{k=1}^n \omega_{k} = \lvert C \rvert
+\Omega = \sum_{k=1}^n \omega_{k} = |C|
 $$
+
 Où $C$ désigne l'ensemble des candidats restants.
 
-Chaque $E_{k}$ possède une probabilité $p_{k} = \frac{\omega_{k}}{\Omega}$ d'apparaître, en supposant que chaque mot peut être le mot recherché de manière équiprobable.
+Chaque $E_{k}$ possède une probabilité 
+
+$$
+p_{k} = \frac{\omega_{k}}{\Omega}
+$$
+
+d'apparaître, en supposant que chaque mot peut être le mot recherché de manière équiprobable.
 
 On calcule ensuite la quantité d'information moyenne que nous rapporte un mot, c'est à dire son entropie, grâce à la formule de Shannon
+
 $$
 H(X) = -\sum_{k=1}^{n}p_{k} \cdot \log_{2}(p_{k})
 $$
+
 Où $X$ représente la variable aléatoire correspondant au feedback obtenu après une proposition, et $H(X)$ son entropie.
 
 On répète cette opération pour chacun des mots candidats, et on prend enfin celui qui possède l'entropie la plus élevée, car c'est celui qui nous rapporte le plus d'informations en moyenne.
