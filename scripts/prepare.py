@@ -7,7 +7,7 @@ corresp = {
     "ï î": "i",
     "à â": "a",
     "ç": "c",
-    "ù": "u"
+    "ù û ü": "u"
     
 
 }
@@ -35,3 +35,4 @@ final_mots = set(mots)
 with open("../data/mots.txt", "w") as f:
     for elt in final_mots:
         f.writelines(elt + "\n")
+
